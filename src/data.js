@@ -1,15 +1,22 @@
 // EDIT THIS FILE to update the portfolio.
-// To add a screenshot: put the image in public/screenshots/ and add its path
-// to the project's "screenshots" list, e.g. { src: "/screenshots/contoso-1.png", caption: "Dashboard" }
+// Images live in public/screenshots/. In a project's "screenshots" list, write the file name
+// WITHOUT the extension (.png .jpg .jpeg .webp are all tried), e.g. screenshots: ["contoso", "contoso2"]
+// To add more images later: put the file in public/screenshots/ and add its name to the list.
+// The slideshow works with any number of images (1, 2, 5, ...).
 
 export const profile = {
   name: "Ahamed Nismi",
   headline: "Aspiring data analyst, data engineer and analytics engineer",
   intro:
-    "I turn raw, messy data into clear answers: cleaning it in Python, modelling it in SQL and presenting it in dashboards people can act on. Beyond projects, I practise SQL regularly and have solved 86 LeetCode SQL problems in PostgreSQL.",
+    "Computer Science graduate who turns raw, messy data into clear answers: cleaning it in Python, modelling it in SQL and presenting it in dashboards people can act on.",
+  roles: ["Data Analyst", "Data Engineer", "Analytics Engineer"],
   photo: "/nismi.jpg",
+  whatsapp: "94750406250",
+  whatsappDisplay: "+94 750406250",
   location: "Kalmunai, Sri Lanka",
-  leetcodeCount: 86,
+  leetcodeCount: 100,
+  leetcodeProfile: "", // add your LeetCode profile URL here, e.g. https://leetcode.com/u/yourname
+  resume: "/Ahamed_Nismi_Resume.pdf",
   email: "mnanismi2000@gmail.com",
   linkedin: "https://www.linkedin.com/in/ahamednismi312",
   github: "https://github.com/AhamedNismi-2000",
@@ -19,14 +26,14 @@ export const profile = {
 export const education = {
   degree: "BSc (Hons) Computer Science & Technology",
   school: "Uva Wellassa University of Sri Lanka",
-  period: "2022 – 2026",
+  period: "Sep 2022 – Sep 2026",
 };
 
 export const experience = [
   {
     role: "Data Analyst Intern",
     org: "NextBiz (Pvt) Ltd",
-    period: "Apr 2026 – Sep 2026 (5 months)",
+    period: "Apr 2026 – Sep 2026 (6 months)",
     points: [
       "Collected, cleaned and organised business data for analysis",
       "Analysed datasets to identify trends, patterns and insights",
@@ -53,11 +60,10 @@ const all = [
       "REST API: /predict, /predict/batch, /explain, /stats, /history; backend deployed on Render’s free tier",
       "Baseline (559 features): 95.55% accuracy, 0.9889 AUC-ROC on a held-out 15% split",
     ],
-    honest:
-      "The train/test split is random over URLs, not grouped by domain, so real-world accuracy is likely lower than the baseline figures. The 564-feature results are still to be added.",
     stack: ["Python", "scikit-learn", "Flask", "LIME", "pandas", "Chrome Extension (MV3)", "Chart.js"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/malicious_url_detection" }],
-    screenshots: [],
+    metric: { value: "95.55%", label: "baseline accuracy" },
+    screenshots: ["malicious"],
   },
   {
     slug: "fintech-lanka-analytics",
@@ -72,12 +78,14 @@ const all = [
       "Cleaning: removed 8 duplicate IDs, nulled impossible ages and sentinel values, flagged contradictory loan fields",
       "59.4% of loan customers (126 of 212) have a debt-service ratio above 1.0",
       "251 savings-only customers (50%) form a cross-sell pool holding LKR 222M",
+      "Board report recommending a targeted cross-sell campaign (projected LKR 55M at 25% conversion)",
       "Five KPIs (default rate, high-risk exposure, cross-sell, app adoption, average savings) tracked in Power BI with DAX",
       "Self-critique of the analysis, including a data-quality anomaly in net monthly flow",
     ],
     stack: ["Python", "pandas", "PostgreSQL", "SQL", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/finance-analytics" }],
-    screenshots: [],
+    metric: { value: "59.4%", label: "loan customers with DSR above 1.0" },
+    screenshots: ["fintech"],
   },
   {
     slug: "framingham-heart-disease",
@@ -97,7 +105,8 @@ const all = [
     ],
     stack: ["Python", "PostgreSQL", "Excel PivotTables", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/framingham_heart_risk_analysis" }],
-    screenshots: [],
+    metric: { value: "3,659", label: "clean rows analysed" },
+    screenshots: ["heart", "heart1"],
   },
   {
     slug: "contoso-retail-analytics",
@@ -109,32 +118,37 @@ const all = [
     description:
       "Raw Contoso data is cleaned in Python, loaded into a star schema (1 fact table, 4 dimensions) in PostgreSQL, and analysed with SQL before being presented in Power BI. Customers are segmented into high, medium and low value by revenue percentile.",
     highlights: [
-      "Star schema modelling with CSV export and load scripts",
+      "Python ETL script cleans the data and exports 6 CSV tables, loaded as 100,000+ rows into a PostgreSQL star schema (1 fact, 4 dimensions)",
       "SQL: CTEs, window functions (LAG, running totals), PERCENTILE_CONT, conditional aggregation, cohort and lifetime-value analysis",
       "Dynamic DAX period comparison: KPIs detect the selected period and show ▲/▼ change against the previous one",
       "Cohort Year and Customer Segment calculated columns, revenue contribution measures",
     ],
     stack: ["Python", "PostgreSQL", "SQL", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/Contoso" }],
-    screenshots: [],
+    metric: { value: "100,000+", label: "rows in the star schema" },
+    screenshots: ["contoso"],
   },
   {
+    // slug kept the same so the card artwork and links keep working
     slug: "data-jobs-sql-analysis",
-    title: "Data Jobs Market Analysis (SQL)",
+    title: "Data Jobs Analysis",
     tag: "Data",
     status: "completed",
-    summary: "SQL analysis of a data-jobs dataset: top-paying roles, salaries by country and the most in-demand skills.",
+    summary:
+      "Analysis of a data-jobs dataset with PostgreSQL, Excel and Power BI: top-paying roles, salaries by country and the most in-demand skills.",
     description:
-      "A PostgreSQL analysis of a real-world data jobs dataset, built to answer which roles pay best, which countries pay most and which skills employers ask for most.",
+      "An analysis of a real-world data jobs dataset, built to answer which roles pay best, which countries pay most and which skills employers ask for most. The data is queried in PostgreSQL, explored in Excel and presented in Power BI dashboards.",
     highlights: [
       "Salary analysis: highest-paying roles, salary by job title and country, high-paying skills",
       "Job market analysis: job counts by title and demand across countries",
       "Skills analysis: most requested skills and skills behind top-paying roles",
-      "Joins across multiple tables, CTEs, subqueries, window functions and CASE logic",
+      "Joins across multiple tables, CTEs, subqueries, window functions and CASE logic in PostgreSQL",
+      "Power BI dashboards presenting the findings",
     ],
-    stack: ["PostgreSQL", "SQL"],
+    stack: ["PostgreSQL", "Excel", "Power BI"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/data_jobs_2023" }],
-    screenshots: [],
+    metric: { value: "3", label: "analysis areas: salary, jobs, skills" },
+    screenshots: ["powerbi", "powerbi1", "powerbi3"],
   },
   {
     slug: "leo-club-management-system",
@@ -151,18 +165,20 @@ const all = [
     ],
     stack: ["MongoDB", "Express.js", "React", "Node.js"],
     links: [],
-    screenshots: [],
+    metric: { value: "MERN", label: "full-stack web app" },
+    screenshots: ["leo"],
   },
 ];
 
-const order = ["contoso-retail-analytics","malicious-url-detector","fintech-lanka-analytics","framingham-heart-disease","data-jobs-sql-analysis","leo-club-management-system"];
+// Display order of the project cards (by slug)
+const order = ["contoso-retail-analytics", "malicious-url-detector", "fintech-lanka-analytics", "framingham-heart-disease", "data-jobs-sql-analysis", "leo-club-management-system"];
 export const projects = order.map((x) => all.find((p) => p.slug === x));
 
 export const skills = [
-  { icon: "db", group: "Databases & SQL", items: ["PostgreSQL", "MySQL", "SQLite", "CTEs", "Window functions", "Star-schema modelling"] },
+  { icon: "db", group: "Databases & SQL", items: ["PostgreSQL", "MySQL", "SQL Server", "SQLite", "CTEs", "Window functions", "Star-schema modelling"] },
   { icon: "chart", group: "BI & Dashboards", items: ["Power BI", "DAX", "Tableau", "Excel PivotTables", "Power Query", "Google Sheets"] },
-  { icon: "code", group: "Python & Data", items: ["pandas", "NumPy", "Data cleaning pipelines", "EDA", "scikit-learn", "LIME"] },
-  { icon: "server", group: "Engineering & Web", items: ["Flask REST APIs", "Git / GitHub", "MERN stack", "Chrome extensions"] },
+  { icon: "code", group: "Python & Data", items: ["pandas", "NumPy", "Data cleaning pipelines", "Data validation", "EDA", "scikit-learn", "LIME"] },
+  { icon: "server", group: "Engineering & Web", items: ["Flask REST APIs", "Git / GitHub", "MERN stack", "Chrome extensions", "Azure fundamentals (AZ-900 prep)"] },
 ];
 
 export const learning = [
@@ -199,4 +215,25 @@ export const certifications = [
     skills: ["Dashboards"],
     href: "https://www.linkedin.com/learning/certificates/4a7bff7f3694b5d37e7e752bb0df62796eee609fa12fa7516b77fd1217939ad9/",
   },
+  {
+    name: "AZ-900 Cert Prep",
+    issuer: "Microsoft Press, LinkedIn Learning",
+    issued: "Oct 2026",
+    skills: ["Azure fundamentals"],
+    href: "",
+  },
 ];
+
+export const pipeline = [
+  { icon: "filter", title: "Collect & clean", tool: "Python · pandas", proof: "FinTech Lanka: 508 raw rows cleaned to 500 valid records, with duplicates, impossible ages and sentinel values handled." },
+  { icon: "layers", title: "Model", tool: "PostgreSQL · star schema", proof: "Contoso: 100,000+ rows loaded into 1 fact table and 4 dimensions." },
+  { icon: "search", title: "Analyse", tool: "SQL · CTEs · window functions", proof: "Framingham: 21 SQL queries and 8 Excel pivots on 10-year heart disease risk." },
+  { icon: "chart", title: "Visualise", tool: "Power BI · DAX · Tableau", proof: "KPI cards, slicers and dynamic period-over-period DAX measures." },
+  { icon: "send", title: "Recommend", tool: "Board-style reporting", proof: "A cross-sell recommendation sized at a projected LKR 55M at 25% conversion." },
+];
+
+export const practice = {
+  solved: 100,
+  dialect: "PostgreSQL",
+  topics: ["Window functions", "CTEs", "Self joins", "Aggregation", "Ranking", "Subqueries", "CASE logic"],
+};
