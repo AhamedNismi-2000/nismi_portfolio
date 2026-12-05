@@ -143,7 +143,7 @@ const all = [
     stack: ["PostgreSQL", "Excel", "Power BI"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/data_jobs_2023" }],
     metric: { value: "3", label: "analysis areas: salary, jobs, skills" },
-    screenshots: [,"data_walk" , "data_walk1"  ],
+    screenshots: [,"data_walk" , "data_walk1" ,"data_walk2" ],
   },
   {
     slug: "leo-club-management-system",
@@ -173,14 +173,11 @@ export const projects = order.map((x) => all.find((p) => p.slug === x));
 export const skills = [
   { icon: "db", group: "Databases & SQL", items: ["PostgreSQL", "MySQL", "SQL Server", "SQLite", "CTEs", "Window functions", "Star-schema modelling"] },
   { icon: "chart", group: "BI & Dashboards", items: ["Power BI", "DAX", "Tableau", "Excel PivotTables", "Power Query", "Google Sheets"] },
-  { icon: "code", group: "Python & Data", items: ["pandas", "NumPy", "Data cleaning pipelines", "Data validation", "EDA", "scikit-learn", "LIME"] },
+  { icon: "code", group: "Python & Data", items: ["dbt","Databricks","pandas", "NumPy", "Data cleaning pipelines", "Data validation", "EDA", "scikit-learn", "LIME"] },
   { icon: "server", group: "Engineering & Web", items: ["Flask REST APIs", "Git / GitHub", "MERN stack", "Chrome extensions", "Azure fundamentals (AZ-900 prep)"] },
 ];
 
-export const learning = [
-  "Power BI for Data Analytics (Luke Barousse course)",
-  "Excel for Data Analytics (Luke Barousse course)",
-];
+
 
 export const certifications = [
   {

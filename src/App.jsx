@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, education, experience, projects, skills, learning, certifications, practice } from "./data.js";
+import { profile, education, experience, projects, skills, certifications, practice } from "./data.js";
 import Gallery from "./Gallery.jsx";
 
 /* ---------- icons ---------- */
@@ -202,7 +202,7 @@ function Badge({ project }) {
 }
 
 /* ---------- layout pieces ---------- */
-const NAV_ITEMS = [["experience", "Experience"], ["projects", "Projects"], ["skills", "Skills"], ["achievement", "Achievement"], ["certifications", "Certifications"], ["contact", "Contact"]];
+const NAV_ITEMS = [["experience", "Experience"], ["projects", "Projects"], ["skills", "Skills"], ["achievement", "Achievement"], ["certifications", "Certifications"]];
 const NAV_BREAKPOINT = 1100; // keep in sync with the @media (max-width:1100px) rule in styles.css
 
 /*
