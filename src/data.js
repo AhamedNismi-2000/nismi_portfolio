@@ -1,14 +1,3 @@
-// EDIT THIS FILE to update the portfolio.
-// Images, GIFs and videos live in public/screenshots/. In a project's "screenshots" list, write the file name
-// WITHOUT the extension (.png .jpg .jpeg .webp .gif .mp4 .webm are all tried), e.g. screenshots: ["contoso", "contoso-walkthrough"]
-// The slideshow works with any number of items (1, 2, 5, ...).
-//
-// GIF PLACEHOLDERS: every project has a placeholder "<name>-demo.gif" in public/screenshots/.
-// To use your own GIF, either save it over that file (same name, .gif), or put your GIF in the folder and
-// change the name in that project's list below.
-//
-// VIDEOS: images and GIFs are tried first, so a video named like an existing placeholder (e.g. contoso-demo.mp4)
-// would lose to contoso-demo.gif. Give the video a different name (e.g. contoso-walkthrough.mp4) and add it to the list.
 
 export const profile = {
   name: "Ahamed Nismi",
@@ -69,7 +58,7 @@ const all = [
     stack: ["Python", "scikit-learn", "Flask", "LIME", "pandas", "Chrome Extension (MV3)", "Chart.js"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/malicious_url_detection" }],
     metric: { value: "95.55%", label: "baseline accuracy" },
-    screenshots: ["malicious", "malicious-demo"],
+    screenshots: ["malicious_walk"],
   },
   {
     slug: "fintech-lanka-analytics",
@@ -112,7 +101,7 @@ const all = [
     stack: ["Python", "PostgreSQL", "Excel PivotTables", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/framingham_heart_risk_analysis" }],
     metric: { value: "3,659", label: "clean rows analysed" },
-    screenshots: ["heart_walk", ],
+    screenshots: ["heart_walk",],
   },
   {
     slug: "contoso-retail-analytics",
