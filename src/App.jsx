@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { profile, education, experience, projects, skills, learning, certifications, pipeline, practice } from "./data.js";
+import { profile, education, experience, projects, skills, learning, certifications, practice } from "./data.js";
 import Gallery from "./Gallery.jsx";
 
 /* ---------- icons ---------- */
@@ -15,13 +15,11 @@ const ICONS = {
   linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>,
   terminal: <><path d="m4 17 6-6-6-6" /><path d="M12 19h8" /></>,
   award: <><circle cx="12" cy="8" r="6" /><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5" /></>,
+  trophy: <><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-1.21 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98 1.21 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></>,
   pin: <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></>,
   download: <><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></>,
   arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
-  filter: <path d="M3 4h18l-7 8v6l-4 2v-8z" />,
   layers: <><path d="m12 3 9 5-9 5-9-5z" /><path d="m3 13 9 5 9-5" /></>,
-  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
-  send: <><path d="m22 2-7 20-4-9-9-4z" /><path d="M22 2 11 13" /></>,
   phone: <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />,
   briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></>,
 };
@@ -52,7 +50,8 @@ function useInView(threshold = 0.15) {
   useEffect(() => {
     const el = ref.current;
     if (!el || seen) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold });
+    // rootMargin: start revealing a little before the element reaches the screen
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold, rootMargin: "0px 0px 300px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [seen, threshold]);
@@ -60,12 +59,12 @@ function useInView(threshold = 0.15) {
 }
 
 function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
-  const [ref, seen] = useInView();
-  return <Tag ref={ref} className={"reveal " + (seen ? "in " : "") + className} style={{ "--d": delay + "ms" }} {...rest}>{children}</Tag>;
+  const [ref, seen] = useInView(0);
+  return <Tag ref={ref} className={"reveal " + (seen ? "in " : "") + className} {...rest}>{children}</Tag>;
 }
 
 function Stat({ n, suffix = "", label }) {
-  const [ref, seen] = useInView(0.5);
+  const [ref, seen] = useInView(0.3);
   const [v, setV] = useState(0);
   useEffect(() => {
     if (!seen) return;
@@ -73,7 +72,7 @@ function Stat({ n, suffix = "", label }) {
     let raf, t0;
     const tick = (t) => {
       if (t0 === undefined) t0 = t;
-      const k = Math.min((t - t0) / 1400, 1);
+      const k = Math.min((t - t0) / 450, 1);
       setV(Math.round(n * (1 - Math.pow(1 - k, 3))));
       if (k < 1) raf = requestAnimationFrame(tick);
     };
@@ -85,7 +84,7 @@ function Stat({ n, suffix = "", label }) {
 
 function Typer({ words }) {
   const [i, setI] = useState(0);
-  const [t, setT] = useState("");
+  const [t, setT] = useState(words[0]);
   const [del, setDel] = useState(false);
   useEffect(() => {
     if (reduced()) { setT(words[0]); return; }
@@ -94,10 +93,34 @@ function Typer({ words }) {
       if (!del && t === w) return setDel(true);
       if (del && t === "") { setDel(false); return setI(i + 1); }
       setT(del ? w.slice(0, t.length - 1) : w.slice(0, t.length + 1));
-    }, !del && t === w ? 1400 : del ? 35 : 75);
+    }, !del && t === w ? 1500 : del ? 15 : 30);
     return () => clearTimeout(id);
   }, [t, del, i, words]);
   return <span className="typer">{t}<i aria-hidden="true" /></span>;
+}
+
+/* Page-wide effects: scroll progress bar + cursor glow on glass cards (no re-renders) */
+function PageFx() {
+  const bar = useRef(null);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar.current) bar.current.style.transform = `scaleX(${h > 0 ? Math.min(window.scrollY / h, 1) : 0})`;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <>
+      <div className="bg" aria-hidden="true"><i className="o o1" /><i className="o o2" /><i className="o o3" /><i className="o o4" /></div>
+      <div className="progress" aria-hidden="true"><span ref={bar} /></div>
+    </>
+  );
 }
 
 /* ---------- routing ---------- */
@@ -113,8 +136,8 @@ function useRoute() {
 }
 
 function go(id) {
-  const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  if (window.location.hash.startsWith("#/project")) { window.location.hash = "#/"; setTimeout(scroll, 80); }
+  const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+  if (window.location.hash.startsWith("#/project")) { window.location.hash = "#/"; setTimeout(scroll, 0); }
   else scroll();
 }
 
@@ -179,9 +202,13 @@ function Badge({ project }) {
 }
 
 /* ---------- layout pieces ---------- */
-const NAV_ITEMS = [["experience", "Experience"], ["process", "Process"], ["projects", "Projects"], ["skills", "Skills"], ["sql", "SQL practice"], ["certifications", "Certifications"], ["contact", "Contact"]];
+const NAV_ITEMS = [["experience", "Experience"], ["projects", "Projects"], ["skills", "Skills"], ["achievement", "Achievement"], ["certifications", "Certifications"], ["contact", "Contact"]];
 const NAV_BREAKPOINT = 1100; // keep in sync with the @media (max-width:1100px) rule in styles.css
 
+/*
+  Navigation. On small screens the SAME glass pill grows downward into the menu
+  (the bar never shrinks or changes width), and closes the same way.
+*/
 function Nav() {
   const [open, setOpen] = useState(false);
 
@@ -193,25 +220,34 @@ function Nav() {
     return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("resize", onResize); };
   }, []);
 
-  const pick = (id) => { setOpen(false); go(id); };
+  const pick = (id) => {
+    const wasOpen = open;
+    setOpen(false);
+    setTimeout(() => go(id), 0); // let the menu fold away first, then scroll
+  };
 
   return (
-    <header className={"nav" + (open ? " open" : "")}>
-      <div className="nav-in" onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", e.clientX - r.left + "px"); e.currentTarget.style.setProperty("--my", e.clientY - r.top + "px"); }}>
-        <a className="brand" href="#/" onClick={() => { setOpen(false); window.scrollTo(0, 0); }}>{profile.name}</a>
-        <nav className="nav-links" aria-label="Sections">{NAV_ITEMS.map(([id, label]) => <button key={id} onClick={() => pick(id)}>{label}</button>)}</nav>
-        <div className="nav-right">
-          <button className="nav-cta" onClick={() => pick("contact")}><span className="live" />Hire me</button>
-          <button className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
-            <span /><span /><span />
-          </button>
+    <header className={"nav" + (open ? " is-open" : "")}>
+      <div className="scrim" onClick={() => setOpen(false)} aria-hidden="true" />
+      <div className="nav-in">
+        <div className="nav-bar">
+          <a className="brand" href="#/" onClick={() => { setOpen(false); window.scrollTo(0, 0); }}>{profile.name}</a>
+          <nav className="nav-links" aria-label="Sections">{NAV_ITEMS.map(([id, label]) => <button key={id} onClick={() => pick(id)}>{label}</button>)}</nav>
+          <div className="nav-right">
+            <button className="nav-cta" onClick={() => pick("contact")}><span className="live" />Hire me</button>
+            <button className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+              <span /><span /><span />
+            </button>
+          </div>
+        </div>
+        <div id="mobile-menu" className="mnav-wrap">
+          <div className="mnav">
+            {NAV_ITEMS.map(([id, label], i) => (
+              <button key={id} style={{ "--i": i }} tabIndex={open ? 0 : -1} onClick={() => pick(id)}>{label}<Icon name="arrow" size={16} /></button>
+            ))}
+          </div>
         </div>
       </div>
-      {open && (
-        <div id="mobile-menu" className="mnav">
-          {NAV_ITEMS.map(([id, label]) => <button key={id} onClick={() => pick(id)}>{label}</button>)}
-        </div>
-      )}
     </header>
   );
 }
@@ -247,10 +283,9 @@ function Home() {
   return (
     <>
       <section className="hero">
-        <div className="blob b1" aria-hidden="true" /><div className="blob b2" aria-hidden="true" />
         <svg className="hero-spark" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,150 100,130 200,140 300,90 400,110 500,60 600,80 700,40 800,70 900,30 1000,50 1200,10" /></svg>
         <div className="hero-text">
-          <p className="open"><span className="live" />Open to data roles · Immediate start</p>
+          <p className="hire-badge"><span className="live" />Open to data roles · Immediate start</p>
           <h1 className="name">{profile.name}</h1>
           <p className="role"><Typer words={profile.roles} /></p>
           <p className="headline">{profile.headline}</p>
@@ -264,7 +299,7 @@ function Home() {
           </div>
         </div>
         <div className="stage">
-          <div className="photo-wrap"><img className="photo" src={profile.photo} alt={"Portrait of " + profile.name} /></div>
+          <div className="photo-wrap"><img className="photo" fetchpriority="high" decoding="async" src={profile.photo} alt={"Portrait of " + profile.name} /></div>
           <span className="fchip c1"><Icon name="db" size={16} />PostgreSQL</span>
           <span className="fchip c2"><Icon name="chart" size={16} />Power BI</span>
           <span className="fchip c3"><Icon name="code" size={16} />Python</span>
@@ -291,7 +326,7 @@ function Home() {
               <p className="meta">{e.note}</p>
             </Reveal>
           ))}
-          <Reveal as="article" className="panel" delay={80}>
+          <Reveal as="article" className="panel">
             <span className="icon-box"><Icon name="award" size={22} /></span>
             <div className="row"><h3>{education.degree}</h3><span className="meta">{education.period}</span></div>
             <p className="org">{education.school}</p>
@@ -299,29 +334,14 @@ function Home() {
         </div>
       </section>
 
-      <section id="process">
-        <Head eyebrow="How I work" title="From raw data to decisions" lead="The same five steps run through every project below, each backed by real work." />
-        <ol className="pipe">
-          {pipeline.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 100}>
-              <span className="step-no">{i + 1}</span>
-              <span className="icon-box"><Icon name={s.icon} size={22} /></span>
-              <h3>{s.title}</h3>
-              <p className="tool">{s.tool}</p>
-              <p className="proof">{s.proof}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
-
       <section id="projects">
-        <Head eyebrow="Selected work" title="Projects" lead="Open any project to see the dashboards and screenshots." />
+        <Head eyebrow="Selected work" title="Projects" lead="Open any project to see the dashboards, screenshots and demos." />
         <div className="filters" role="group" aria-label="Filter projects">
           {tags.map((f) => <button key={f} className={f === filter ? "on" : ""} aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}
         </div>
         <div className="grid">
-          {shown.map((p, i) => (
-            <Reveal as="a" className="card" key={p.slug} href={"#/project/" + p.slug} delay={(i % 3) * 100}>
+          {shown.map((p) => (
+            <Reveal as="a" className="card" key={p.slug} href={"#/project/" + p.slug}>
               <div className="thumb"><Art slug={p.slug} /><span className="metric"><b>{p.metric.value}</b>{p.metric.label}</span></div>
               <div className="card-body">
                 <Badge project={p} />
@@ -340,8 +360,8 @@ function Home() {
         {marquee(rows[0], false)}
         {marquee(rows[1], true)}
         <div className="skills">
-          {skills.map((s, i) => (
-            <Reveal className="panel skill" key={s.group} delay={i * 90}>
+          {skills.map((s) => (
+            <Reveal className="panel skill" key={s.group}>
               <span className="icon-box"><Icon name={s.icon} size={22} /></span>
               <h3>{s.group}</h3>
               <p className="chips">{s.items.map((x) => <span key={x}>{x}</span>)}</p>
@@ -350,21 +370,32 @@ function Home() {
         </div>
       </section>
 
-      <section id="sql">
-        <Head eyebrow="Practice" title="SQL practice" lead="Projects show what I build. This shows the habit behind it: regular, deliberate SQL practice." />
-        <div className="sql">
+      <section id="achievement">
+        <Head eyebrow="Achievement" title="LeetCode SQL" lead="Projects show what I build. This shows the habit behind it: regular, deliberate SQL practice." />
+        <div className="ach">
+          <Reveal className="ach-badge">
+            <div className="ring">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <defs><linearGradient id="achg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style={{ stopColor: "var(--g1)" }} /><stop offset="1" style={{ stopColor: "var(--g3)" }} /></linearGradient></defs>
+                <circle className="ring-bg" cx="80" cy="80" r="70" />
+                <circle className="ring-arc" cx="80" cy="80" r="70" transform="rotate(-90 80 80)" />
+              </svg>
+              <span className="ring-ico"><Icon name="trophy" size={44} /></span>
+            </div>
+            <div className="ach-text">
+              <span className="medal"><Icon name="award" size={14} />Achievement unlocked</span>
+              <dl className="big"><Stat n={practice.solved} suffix="+" label={"LeetCode SQL problems solved in " + practice.dialect} /></dl>
+              <p className="chips">{practice.topics.map((t) => <span key={t}>{t}</span>)}</p>
+              <div className="cta">
+                <a className="btn primary" href={profile.leetcode} target="_blank" rel="noreferrer"><Icon name="terminal" size={16} />View solutions on GitHub</a>
+                {profile.leetcodeProfile && <a className="btn" href={profile.leetcodeProfile} target="_blank" rel="noreferrer">LeetCode profile</a>}
+              </div>
+            </div>
+          </Reveal>
           <Reveal className="code-card">
             <div className="code-bar"><i /><i /><i /><span>practice.sql · {practice.dialect}</span></div>
             <pre><code><span className="k">SELECT</span> department, name, salary{"\n"}<span className="k">FROM</span> ({"\n"}  <span className="k">SELECT</span> *,{"\n"}    <span className="f">DENSE_RANK</span>() <span className="k">OVER</span> ({"\n"}      <span className="k">PARTITION BY</span> department{"\n"}      <span className="k">ORDER BY</span> salary <span className="k">DESC</span>{"\n"}    ) <span className="k">AS</span> rnk{"\n"}  <span className="k">FROM</span> employee{"\n"}) t{"\n"}<span className="k">WHERE</span> rnk &lt;= <span className="n">3</span>;</code></pre>
             <p className="code-note">An example of the kind of query I practise.</p>
-          </Reveal>
-          <Reveal className="sql-side" delay={100}>
-            <dl className="big"><Stat n={practice.solved} suffix="+" label={"LeetCode SQL problems solved in " + practice.dialect} /></dl>
-            <p className="chips">{practice.topics.map((t) => <span key={t}>{t}</span>)}</p>
-            <div className="cta">
-              <a className="btn primary" href={profile.leetcode} target="_blank" rel="noreferrer"><Icon name="terminal" size={16} />View solutions on GitHub</a>
-              {profile.leetcodeProfile && <a className="btn" href={profile.leetcodeProfile} target="_blank" rel="noreferrer">LeetCode profile</a>}
-            </div>
           </Reveal>
         </div>
       </section>
@@ -372,8 +403,8 @@ function Home() {
       <section id="certifications">
         <Head eyebrow="Learning" title="Certifications" />
         <ul className="certs">
-          {certifications.map((c, i) => (
-            <Reveal as="li" key={c.name} delay={(i % 2) * 70}>
+          {certifications.map((c) => (
+            <Reveal as="li" key={c.name}>
               <span className="icon-box sm"><Icon name="award" size={18} /></span>
               <div className="grow">
                 <h3>{c.name}</h3>
@@ -383,7 +414,6 @@ function Home() {
             </Reveal>
           ))}
         </ul>
-        <p className="meta">Also completed: {learning.join("; ")}.</p>
       </section>
 
       <section id="contact" className="contact">
@@ -448,6 +478,7 @@ export default function App() {
   const m = route.match(/^project\/(.+)$/);
   return (
     <>
+      <PageFx />
       <Nav />
       <main>{m ? <Project key={m[1]} slug={m[1]} /> : <Home />}</main>
       <footer className="foot">© {new Date().getFullYear()} {profile.name} · {profile.location}</footer>

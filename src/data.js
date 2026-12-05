@@ -1,14 +1,20 @@
 // EDIT THIS FILE to update the portfolio.
-// Images live in public/screenshots/. In a project's "screenshots" list, write the file name
-// WITHOUT the extension (.png .jpg .jpeg .webp are all tried), e.g. screenshots: ["contoso", "contoso2"]
-// To add more images later: put the file in public/screenshots/ and add its name to the list.
-// The slideshow works with any number of images (1, 2, 5, ...).
+// Images, GIFs and videos live in public/screenshots/. In a project's "screenshots" list, write the file name
+// WITHOUT the extension (.png .jpg .jpeg .webp .gif .mp4 .webm are all tried), e.g. screenshots: ["contoso", "contoso-walkthrough"]
+// The slideshow works with any number of items (1, 2, 5, ...).
+//
+// GIF PLACEHOLDERS: every project has a placeholder "<name>-demo.gif" in public/screenshots/.
+// To use your own GIF, either save it over that file (same name, .gif), or put your GIF in the folder and
+// change the name in that project's list below.
+//
+// VIDEOS: images and GIFs are tried first, so a video named like an existing placeholder (e.g. contoso-demo.mp4)
+// would lose to contoso-demo.gif. Give the video a different name (e.g. contoso-walkthrough.mp4) and add it to the list.
 
 export const profile = {
   name: "Ahamed Nismi",
-  headline: "Aspiring data analyst, data engineer and analytics engineer",
+  headline: "Data Analyst · SQL, Python and Power BI",
   intro:
-    "Computer Science graduate who turns raw, messy data into clear answers: cleaning it in Python, modelling it in SQL and presenting it in dashboards people can act on.",
+    "Computer Science graduate with six months of data analyst internship experience. I clean and model data in Python and PostgreSQL, then turn it into Power BI dashboards and clear recommendations that support business decisions.",
   roles: ["Data Analyst", "Data Engineer", "Analytics Engineer"],
   photo: "/nismi.jpg",
   whatsapp: "94750406250",
@@ -40,7 +46,6 @@ export const experience = [
       "Prepared reports, dashboards and visual summaries for management review",
       "Supported the team with data-driven inputs for ongoing projects",
     ],
-    note: "Experience letter available on request.",
   },
 ];
 
@@ -49,6 +54,7 @@ const all = [
     slug: "malicious-url-detector",
     title: "Malicious URL Detection (Research)",
     tag: "Research",
+    status: "completed",
     summary:
       "Explainable ML system with a Flask API and a Chrome/Brave extension that blocks malicious pages before they load.",
     description:
@@ -63,7 +69,7 @@ const all = [
     stack: ["Python", "scikit-learn", "Flask", "LIME", "pandas", "Chrome Extension (MV3)", "Chart.js"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/malicious_url_detection" }],
     metric: { value: "95.55%", label: "baseline accuracy" },
-    screenshots: ["malicious"],
+    screenshots: ["malicious", "malicious-demo"],
   },
   {
     slug: "fintech-lanka-analytics",
@@ -85,7 +91,7 @@ const all = [
     stack: ["Python", "pandas", "PostgreSQL", "SQL", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/finance-analytics" }],
     metric: { value: "59.4%", label: "loan customers with DSR above 1.0" },
-    screenshots: ["fintech"],
+    screenshots: ["fintech_walk"],
   },
   {
     slug: "framingham-heart-disease",
@@ -106,7 +112,7 @@ const all = [
     stack: ["Python", "PostgreSQL", "Excel PivotTables", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/framingham_heart_risk_analysis" }],
     metric: { value: "3,659", label: "clean rows analysed" },
-    screenshots: ["heart", "heart1"],
+    screenshots: ["heart_walk", ],
   },
   {
     slug: "contoso-retail-analytics",
@@ -126,7 +132,7 @@ const all = [
     stack: ["Python", "PostgreSQL", "SQL", "Power BI", "DAX"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/Contoso" }],
     metric: { value: "100,000+", label: "rows in the star schema" },
-    screenshots: ["contoso"],
+    screenshots: ["contoso_walk"],
   },
   {
     // slug kept the same so the card artwork and links keep working
@@ -148,12 +154,13 @@ const all = [
     stack: ["PostgreSQL", "Excel", "Power BI"],
     links: [{ label: "GitHub repository", href: "https://github.com/AhamedNismi-2000/data_jobs_2023" }],
     metric: { value: "3", label: "analysis areas: salary, jobs, skills" },
-    screenshots: ["powerbi", "powerbi1", "powerbi3"],
+    screenshots: [,"data_walk" , "data_walk1"  ],
   },
   {
     slug: "leo-club-management-system",
     title: "Leo Club Management System",
     tag: "Web App",
+    status: "completed",
     summary: "A digital platform for a university Leo Club: members, volunteers, activities and finances in one place.",
     description:
       "A MERN-stack web application built to replace manual record-keeping in a service organisation. It covers user authentication, donation and fund-transfer records, volunteer registration with service dates, and a history of service activities.",
@@ -166,7 +173,7 @@ const all = [
     stack: ["MongoDB", "Express.js", "React", "Node.js"],
     links: [],
     metric: { value: "MERN", label: "full-stack web app" },
-    screenshots: ["leo"],
+    screenshots: ["leo", "leo-demo"],
   },
 ];
 
@@ -220,18 +227,11 @@ export const certifications = [
     issuer: "Microsoft Press, LinkedIn Learning",
     issued: "Oct 2026",
     skills: ["Azure fundamentals"],
-    href: "",
+    href: "https://www.linkedin.com/in/ahamednismi312/overlay/Certifications/1160387249/treasury/?profileId=ACoAAFMD_UABdlor-pcM2yqtpejHJdkVsafh7j4",
   },
 ];
 
-export const pipeline = [
-  { icon: "filter", title: "Collect & clean", tool: "Python · pandas", proof: "FinTech Lanka: 508 raw rows cleaned to 500 valid records, with duplicates, impossible ages and sentinel values handled." },
-  { icon: "layers", title: "Model", tool: "PostgreSQL · star schema", proof: "Contoso: 100,000+ rows loaded into 1 fact table and 4 dimensions." },
-  { icon: "search", title: "Analyse", tool: "SQL · CTEs · window functions", proof: "Framingham: 21 SQL queries and 8 Excel pivots on 10-year heart disease risk." },
-  { icon: "chart", title: "Visualise", tool: "Power BI · DAX · Tableau", proof: "KPI cards, slicers and dynamic period-over-period DAX measures." },
-  { icon: "send", title: "Recommend", tool: "Board-style reporting", proof: "A cross-sell recommendation sized at a projected LKR 55M at 25% conversion." },
-];
-
+// LeetCode achievement
 export const practice = {
   solved: 100,
   dialect: "PostgreSQL",
