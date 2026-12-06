@@ -4,7 +4,7 @@ export const profile = {
   headline: "Data Analyst · SQL, Python and Power BI",
   intro:
     "Computer Science graduate with six months of data analyst internship experience. I clean and model data in Python and PostgreSQL, then turn it into Power BI dashboards and clear recommendations that support business decisions.",
-  roles: ["Data Analyst", "Data Engineer", "Analytics Engineer"],
+  roles: ["Data Analyst", "Analytics Engineer", "Data Engineer"],
   photo: "/nismi.jpg",
   whatsapp: "94750406250",
   whatsappDisplay: "+94 750406250",
