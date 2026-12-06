@@ -303,7 +303,7 @@ function Home() {
           <span className="fchip c1"><Icon name="db" size={16} />PostgreSQL</span>
           <span className="fchip c2"><Icon name="chart" size={16} />Power BI</span>
           <span className="fchip c3"><Icon name="code" size={16} />Python</span>
-          <span className="fchip c4"><Icon name="layers" size={16} />Star schema</span>
+          <span className="fchip c4"><Icon name="layers" size={16} />dbt</span>
         </div>
       </section>
 
